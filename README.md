@@ -1,6 +1,18 @@
 # Antigravity + Obsidian Prism on Windows
 
-这份仓库记录一套已经在 Windows 桌面运行过的配置。Antigravity 负责对话和模型选择，用户账户下的本地转发服务负责供应商认证，Obsidian Prism 提供桌面界面增强。复现需要已安装的兼容 Agent、Prism 和已获授权的模型网关。
+## 在自己的 Windows 上使用
+
+准备支持企业网关配置的 Antigravity Agent、Python 3.9 或更新版本，以及提供 OpenAI 兼容模型目录和聊天接口的网关。下载仓库，在目录里打开 PowerShell，运行：
+
+```powershell
+py -3 connect.py --test-all
+```
+
+输入服务商的网关地址（域名或以 /v1 结尾的 HTTPS 地址）和自己的 API Key。脚本会读取该 Key 可见的模型目录，并给每个 ID 发送一次可能计费的简短对话。成功返回文字的模型将写入用户的模型菜单，终端会列出失败的 ID。保存工作，完全退出并重新打开 Agent，在输入框下方展开模型列表，选一个模型发送消息。Prism 可沿用已有安装。直连模式下，模型请求直接发往填写的网关。
+
+若目录很大，运行 `py -3 connect.py --model 指定模型ID` 可只测试一个模型并导入整个目录，包括供应商列出的非聊天模型。使用 `--check-only` 可先验证连接。每次重新运行都会重新拉取目录。配置和同目录的恢复备份含有访问密钥，请保存在自己的用户目录。使用代理的电脑应让 Python 和 Agent 都能访问供应商的同一地址。
+
+## 原安装的本地转发路径
 
 ## 认证与请求路径
 
