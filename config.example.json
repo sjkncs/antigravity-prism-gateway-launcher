@@ -1,0 +1,12 @@
+{
+  "gateway": {
+    "enabled": true,
+    "wireProtocol": "openai",
+    "url": "http://127.0.0.1:39863",
+    "apiKey": "REPLACE_WITH_LOCAL_ROUTER_TOKEN"
+  },
+  "models": {
+    "defaultModelId": "your-model-id",
+    "list": [{"modelId": "your-model-id"}]
+  }
+}
