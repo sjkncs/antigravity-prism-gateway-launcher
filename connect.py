@@ -109,7 +109,7 @@ def setup(args):
             raise ValueError('Configuration changed during discovery. Run setup again.')
         if raw is not None:
             backup = config.with_name(config.name + '.' + secrets.token_hex(5) + '.bak')
-            with backup.open('xb') as out:
+            with os.fdopen(os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0), 0o600), 'wb') as out:
                 out.write(raw)
             print('Previous configuration:', backup)
         os.replace(tmp, config)

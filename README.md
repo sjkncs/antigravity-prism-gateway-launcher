@@ -1,8 +1,18 @@
-# Antigravity + Obsidian Prism on Windows
+# Antigravity gateway for Windows and macOS
 
-## 在自己的 Windows 上使用
+## Windows、Intel Mac 和 Apple Silicon Mac
 
-准备支持企业网关配置的 Antigravity Agent、Python 3.9 或更新版本，以及提供 OpenAI 兼容模型目录和聊天接口的网关。下载仓库，在目录里打开 PowerShell，运行：
+从 [Google 官方下载页](https://antigravity.google/download/) 安装对应芯片的 Antigravity App。Mac 选择 Intel 或 Apple Silicon 安装包，按当前发行版要求使用 macOS 13 或更高版本。准备 Python 3.9+ 和支持 OpenAI 兼容模型目录及聊天接口的网关。在仓库目录运行适合自己平台的命令。
+
+macOS 终端（Intel 和 Apple Silicon 共用）
+
+```sh
+python3 connect.py --test-all
+```
+
+写入成功后，保存工作，按 Command-Q 完全退出，再运行 `open -a Antigravity`。配置默认保存在当前用户的 `~/.gemini/config/config.json`。在新会话打开模型栏，选择刚验证的模型，发送一条消息核对回复。
+
+Windows PowerShell
 
 ```powershell
 py -3 connect.py --test-all
