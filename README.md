@@ -1,5 +1,16 @@
 # Antigravity gateway for Windows and macOS
 
+## 从自己的 fork 安装 Prism、桌面入口和 TokenEconomizer
+
+用 `git clone --recurse-submodules <你的 fork 地址>` 下载。已有克隆运行 `git submodule update --init`。首次配置用 Python 3.10+，并安装 Antigravity App 和 CLI（agy）。
+
+1. 安装固定版本的 [Obsidian Prism 1.0.8](https://github.com/RMvdesi/obsidian-prism/releases/tag/v1.0.8)。Windows x64 运行该版安装程序。Intel Mac 和 Apple Silicon Mac 使用 universal DMG，将 Obsidian Prism.app 拖进 Applications 并打开一次，以注册用户登录后台服务。
+2. 按下节执行 `connect.py --test-all`，网关地址、自己的 API Key 和模型目录将保存在用户配置中。直接连接 HTTPS 网关的用户重开电脑后只需要恢复网络和 VPN。
+3. Windows 运行 `py -3 desktop.py`。自定义安装路径使用 `--app "完整的 Antigravity.exe 路径"`，已有配套路由启动器使用 `--launcher "完整的 Start-Prism.ps1 路径"`。Mac 运行 `python3 desktop.py`。桌面入口直接引用本机安装位置，移动仓库后仍可使用。首次切换入口时保存工作，完全退出 Agent，再从新入口打开。
+4. 随仓库提供的 [Microsoft TokenEconomizer 源码与 MIT 许可](vendor/TokenEconomizer) 由 Git 子模块固定版本。Windows 运行 `py -3 token_skills.py --install`，Mac 运行 `python3 token_skills.py --install`。脚本构建并验证 agy 插件，安装包保存在用户目录。运行一次新会话后，在 Mac 用 `~/.tokeneconomizer/bin/te --host antigravity status` 检查记录。在 Windows，从 `%USERPROFILE%\.local\share\antigravity-prism-gateway\bundles\TokenEconomizer-7993da53\scripts` 运行 `.\te.cmd --host antigravity status`。按需用同一命令把 `status` 换为 `config set microskills=envfacts` 启用环境知识学习。上游对 agy 的支持标记为实验性。核对桌面会话的实际触发情况时，发送新消息后检查该时间段的处理记录。
+
+复核持久化时，可重启电脑并恢复 VPN，从新桌面入口打开 Agent，确认 Prism 看板出现，选择配置好的模型发送消息，然后查看 TokenEconomizer 状态。各 fork 使用同一份安装代码，每人的模型可用性和用量取决于自己的供应商账户。
+
 ## Windows、Intel Mac 和 Apple Silicon Mac
 
 从 [Google 官方下载页](https://antigravity.google/download/) 安装对应芯片的 Antigravity App。Mac 选择 Intel 或 Apple Silicon 安装包，按当前发行版要求使用 macOS 13 或更高版本。准备 Python 3.9+ 和支持 OpenAI 兼容模型目录及聊天接口的网关。在仓库目录运行适合自己平台的命令。
